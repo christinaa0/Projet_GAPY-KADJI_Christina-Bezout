@@ -20,6 +20,11 @@ public class GlobalExceptionHandler {
         return probleme(HttpStatus.BAD_REQUEST, "Requete invalide", detail);
     }
 
+    @ExceptionHandler(OperationInvalideException.class)
+    public ProblemDetail handleOperationInvalide(OperationInvalideException ex) {
+        return probleme(HttpStatus.BAD_REQUEST, "Operation invalide", ex.getMessage());
+    }
+
     @ExceptionHandler(RessourceIntrouvableException.class)
     public ProblemDetail handleRessourceIntrouvable(RessourceIntrouvableException ex) {
         return probleme(HttpStatus.NOT_FOUND, "Ressource introuvable", ex.getMessage());
