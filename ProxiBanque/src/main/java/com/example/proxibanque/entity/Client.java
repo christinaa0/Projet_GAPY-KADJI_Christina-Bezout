@@ -30,4 +30,9 @@ public class Client {
 
     @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Compte> comptes = new ArrayList<>();
+
+    public void addAccount(Compte compte) {
+        comptes.add(compte);
+        compte.setClient(this);
+    }
 }
