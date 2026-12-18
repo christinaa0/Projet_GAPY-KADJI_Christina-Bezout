@@ -5,14 +5,13 @@ import com.example.proxibanque.dto.ClientResponseDto;
 import com.example.proxibanque.dto.ClientUpdateDto;
 import com.example.proxibanque.dto.CompteCreateDto;
 import com.example.proxibanque.entity.Client;
+import com.example.proxibanque.exception.RessourceIntrouvableException;
 import com.example.proxibanque.mapper.ClientMapper;
 import com.example.proxibanque.mapper.CompteMapper;
 import com.example.proxibanque.repository.ClientRepository;
 import com.example.proxibanque.service.ClientService;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -75,9 +74,6 @@ public class ClientServiceImpl implements ClientService {
 
     private Client findClient(Long id) {
         return clientRepository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND,
-                "Client introuvable"
-            ));
+            .orElseThrow(() -> new RessourceIntrouvableException("Client " + id + " introuvable"));
     }
 }
