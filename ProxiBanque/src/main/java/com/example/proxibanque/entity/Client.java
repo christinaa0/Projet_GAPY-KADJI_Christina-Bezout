@@ -8,14 +8,15 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.Data;
-import lombok.RequiredArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Data
+@Getter
+@Setter
 @Table(name = "clients")
 public class Client {
     @Id
@@ -31,7 +32,7 @@ public class Client {
     @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Compte> comptes = new ArrayList<>();
 
-    public void addAccount(Compte compte) {
+    public void ajouterCompte(Compte compte) {
         comptes.add(compte);
         compte.setClient(this);
     }

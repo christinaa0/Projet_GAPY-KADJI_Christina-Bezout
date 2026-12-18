@@ -8,7 +8,6 @@ import com.example.proxibanque.entity.Client;
 import com.example.proxibanque.mapper.ClientMapper;
 import com.example.proxibanque.mapper.CompteMapper;
 import com.example.proxibanque.repository.ClientRepository;
-import com.example.proxibanque.repository.CompteRepository;
 import com.example.proxibanque.service.ClientService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -21,18 +20,15 @@ import java.util.List;
 @Transactional
 public class ClientServiceImpl implements ClientService {
     private final ClientRepository clientRepository;
-    private final CompteRepository compteRepository;
     private final ClientMapper clientMapper;
     private final CompteMapper compteMapper;
 
     public ClientServiceImpl(
         ClientRepository clientRepository,
-        CompteRepository compteRepository,
         ClientMapper clientMapper,
         CompteMapper compteMapper
     ) {
         this.clientRepository = clientRepository;
-        this.compteRepository = compteRepository;
         this.clientMapper = clientMapper;
         this.compteMapper = compteMapper;
     }
@@ -43,13 +39,7 @@ public class ClientServiceImpl implements ClientService {
 
         if (dto.comptes() != null) {
             for (CompteCreateDto compteDto : dto.comptes()) {
-                if (compteRepository.existsByNumeroCompte(compteDto.numeroCompte())) {
-                    throw new ResponseStatusException(
-                        HttpStatus.CONFLICT,
-                        "Ce numero de compte existe deja"
-                    );
-                }
-                client.addAccount(compteMapper.toEntity(compteDto));
+                client.ajouterCompte(compteMapper.toEntity(compteDto));
             }
         }
 
