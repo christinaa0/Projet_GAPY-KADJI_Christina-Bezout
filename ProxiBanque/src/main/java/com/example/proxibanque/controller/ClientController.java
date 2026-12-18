@@ -4,6 +4,7 @@ import com.example.proxibanque.dto.ClientCreateDto;
 import com.example.proxibanque.dto.ClientResponseDto;
 import com.example.proxibanque.dto.ClientUpdateDto;
 import com.example.proxibanque.service.ClientService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,7 +29,7 @@ public class ClientController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ClientResponseDto create(@RequestBody ClientCreateDto dto) {
+    public ClientResponseDto create(@Valid @RequestBody ClientCreateDto dto) {
         return clientService.create(dto);
     }
 
@@ -45,7 +46,7 @@ public class ClientController {
     @PutMapping("/{id}")
     public ClientResponseDto update(
         @PathVariable Long id,
-        @RequestBody ClientUpdateDto dto
+        @Valid @RequestBody ClientUpdateDto dto
     ) {
         return clientService.update(id, dto);
     }
